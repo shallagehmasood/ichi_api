@@ -1,0 +1,34 @@
+name: Build Flutter APK
+
+on:
+  push:
+    branches:
+      - main  # یا هر شاخه‌ای که می‌خوای
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 کلون پروژه
+        uses: actions/checkout@v3
+
+      - name: 🧰 نصب Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.13.0'  # نسخه دلخواه
+
+      - name: 📦 نصب پکیج‌ها
+        run: flutter pub get
+
+      - name: 🧹 پاک‌سازی
+        run: flutter clean
+
+      - name: 🏗 ساخت APK
+        run: flutter build apk --release
+
+      - name: 📤 آپلود خروجی
+        uses: actions/upload-artifact@v3
+        with:
+          name: app-release.apk
+          path: build/app/outputs/flutter-apk/app-release.apk
