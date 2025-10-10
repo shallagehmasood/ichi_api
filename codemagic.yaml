@@ -5,7 +5,6 @@ workflows:
     environment:
       flutter: stable
       xcode: latest
-      android: true
       vars:
         BUILD_MODE: release
     scripts:
